@@ -5,6 +5,7 @@ Examples and samples for [Reducto](https://reducto.ai) document parsing.
 | Folder | What it holds |
 |---|---|
 | [`r-1-mini`](r-1-mini) | Reducto r-1 mini on AWS Marketplace: the endpoint contract, request and response samples, and a SageMaker notebook |
+| [`nextjs-document-extraction`](nextjs-document-extraction) | A deployable Next.js app that parses documents and extracts JSON with the Reducto Node SDK |
 
 ## Reducto r-1 mini on AWS Marketplace
 

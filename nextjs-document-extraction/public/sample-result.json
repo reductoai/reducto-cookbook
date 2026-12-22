@@ -1,0 +1,20 @@
+{
+  "parse": {
+    "jobId": "e09f246c-1694-4658-aee4-d18d3045b4ef",
+    "chunks": [
+      "# Invoice\n\nNorthstar Paper Supply\n\nInvoice number: DEMO-1042\nIssue date: 2026-06-15\nBill to: Alder Test Studio\n\n<table><tr><th>Description</th><th>Quantity</th><th>Unit price</th><th>Amount</th></tr><tr><td>Archive folders</td><td>4</td><td>18.00</td><td>72.00</td></tr><tr><td>Index cards</td><td>3</td><td>12.00</td><td>36.00</td></tr></table>\n\nTotal: USD 108.00\n\nSAMPLE - synthetic data prepared by Reducto for demonstration.\nNot a company record."
+    ]
+  },
+  "extract": {
+    "jobId": "073e611b-229d-479a-8811-7dd4f24c4207",
+    "data": [
+      {
+        "invoice_number": "DEMO-1042",
+        "vendor": "Northstar Paper Supply",
+        "issue_date": "2026-06-15",
+        "total_amount": 108,
+        "currency": "USD"
+      }
+    ]
+  }
+}
