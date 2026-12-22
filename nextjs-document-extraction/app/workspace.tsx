@@ -14,7 +14,6 @@ const views: { id: View; label: string }[] = [
 
 export function Workspace({ live }: { live: boolean }) {
   const [source, setSource] = useState<"sample" | "upload">("sample");
-  const [file, setFile] = useState<File | null>(null);
   const [extract, setExtract] = useState(true);
   const [schema, setSchema] = useState(defaultSchema);
   const [result, setResult] = useState<DocumentResult | null>(null);
@@ -43,13 +42,16 @@ export function Workspace({ live }: { live: boolean }) {
         return;
       }
       if (extract) readSchema(schema);
-      let input = file;
+      let input: File;
       if (source === "sample") {
         const sample = await fetch("/sample-invoice.png");
         if (!sample.ok) throw new Error("Could not load the sample document.");
         input = new File([await sample.blob()], "sample-invoice.png", { type: "image/png" });
+      } else {
+        const selected = new FormData(event.currentTarget).get("file");
+        if (!(selected instanceof File) || !selected.name) throw new Error("Choose a document to upload.");
+        input = selected;
       }
-      if (!input) throw new Error("Choose a document to upload.");
       const issue = validateFile(input);
       if (issue) throw new Error(issue);
       const data = new FormData();
@@ -106,7 +108,7 @@ export function Workspace({ live }: { live: boolean }) {
             <div className="panel-body space-y-4">
               <fieldset className="source">
                 <legend className="sr-only">Document source</legend>
-                <label><input type="radio" name="source" checked={source === "sample"} onChange={() => setSource("sample")} disabled={busy} /> <FileText size={16} /> Sample invoice</label>
+                <label><input type="radio" name="source" checked={source === "sample"} onChange={() => { setSource("sample"); setError(""); }} disabled={busy} /> <FileText size={16} /> Sample invoice</label>
                 <label title={live ? undefined : "Deploy with an API key to upload files"}><input type="radio" name="source" checked={source === "upload"} onChange={() => setSource("upload")} disabled={!live || busy} /> <Upload size={16} /> Upload a file</label>
               </fieldset>
               {source === "sample" ? (
@@ -118,9 +120,8 @@ export function Workspace({ live }: { live: boolean }) {
               ) : (
                 <div className="space-y-2">
                   <label className="field-label" htmlFor="document-file">Document file</label>
-                  <input id="document-file" type="file" accept={documentTypes.join(",")} aria-describedby="file-help" disabled={busy} onChange={(event) => {
+                  <input id="document-file" name="file" type="file" accept={documentTypes.join(",")} aria-describedby="file-help" disabled={busy} onChange={(event) => {
                     const selected = event.target.files?.[0] ?? null;
-                    setFile(selected);
                     setError(selected ? (validateFile(selected) ?? "") : "");
                   }} />
                   <p className="quiet" id="file-help">PDF, PNG, JPEG, or WebP. Up to 4 MB.</p>
